@@ -942,10 +942,10 @@ html.lenis,html.lenis body{height:auto}
 
   /* --- nhạc nền, phát khi chạm phong bì --- */
   var snd=$('snd'),au=new Audio(),want=false,triedBlob=false,ft=null,started=false;
-  au.preload='none';au.loop=true;au.src='assets/music.mp3';
+  au.preload='none';au.loop=true;au.src='assets/music.mp3?v=2';
   au.addEventListener('error',function(){
     if(triedBlob)return;triedBlob=true;
-    fetch('assets/music.mp3').then(function(r){return r.blob()}).then(function(b){au.src=URL.createObjectURL(b);if(want)playM()}).catch(function(){snd.hidden=true});
+    fetch('assets/music.mp3?v=2').then(function(r){return r.blob()}).then(function(b){au.src=URL.createObjectURL(b);if(want)playM()}).catch(function(){snd.hidden=true});
   });
   function fadeTo(v){
     clearInterval(ft);var n=0;
